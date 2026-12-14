@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>경주길동 | 디지털 명함</title>
+
+    <style>
+
+        /* =========================
+           1. 기본 설정
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: #F1F4F8;
+
+            font-family:
+                "Malgun Gothic",
+                "맑은 고딕",
+                "Apple SD Gothic Neo",
+                sans-serif;
+
+            color: #142D50;
+        }
+
+
+        /* =========================
+           2. 명함 카드
+        ========================= */
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+
+            padding: 30px;
+
+            background-color: #FFFFFF;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 35px rgba(20, 45, 80, 0.12);
+        }
+
+
+        /* =========================
+           3. 상단 영역
+        ========================= */
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .header-icon {
+            font-size: 25px;
+        }
+
+
+        /* =========================
+           4. 프로필 영역
+        ========================= */
+
+        .profile {
+            padding: 30px 20px;
+
+            background-color: #142D50;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            color: #FFFFFF;
+        }
+
+        /* 프로필 사진 */
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+
+            margin: 0 auto 15px;
+
+            border: 4px solid #FFFFFF;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background-color: #D8E4F3;
+        }
+
+        .profile-photo img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* 이름 */
+
+        .profile h1 {
+            margin: 0 0 10px;
+
+            font-size: 28px;
+        }
+
+        /* 직업 */
+
+        .job {
+            margin: 0;
+
+            color: #D8E4F3;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           5. 자기소개
+        ========================= */
+
+        .introduction {
+            margin-top: 28px;
+        }
+
+        .introduction h2 {
+            margin-bottom: 12px;
+
+            font-size: 20px;
+        }
+
+        .introduction p {
+            margin: 0;
+
+            color: #536174;
+
+            font-size: 15px;
+            line-height: 1.8;
+
+            word-break: keep-all;
+        }
+
+
+        /* =========================
+           6. 연락처 영역
+        ========================= */
+
+        .contact-area {
+            margin-top: 25px;
+
+            padding: 5px 16px;
+
+            background-color: #F1F4F8;
+
+            border-radius: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 0;
+
+            border-bottom: 1px solid #DCE3EC;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            font-size: 21px;
+        }
+
+        .contact-text {
+            min-width: 0;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            word-break: break-all;
+        }
+
+        .contact-text a {
+            color: #142D50;
+
+            text-decoration: none;
+        }
+
+        .contact-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           7. 버튼 공통 디자인
+        ========================= */
+
+        .button {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 12px;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            background-color: #142D50;
+
+            color: #FFFFFF;
+
+            text-align: center;
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: background-color 0.2s;
+        }
+
+        .button:hover {
+            background-color: #254B78;
+        }
+
+        .button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #7FA8D6;
+            outline-offset: 3px;
+        }
+
+
+        /* =========================
+           8. 카카오톡 버튼
+        ========================= */
+
+        .kakao-button {
+            background-color: #FEE500;
+
+            color: #191919;
+        }
+
+        .kakao-button:hover {
+            background-color: #F5D900;
+        }
+
+
+        /* =========================
+           9. QR코드 영역
+        ========================= */
+
+        .qr-section {
+            margin-top: 30px;
+
+            padding: 22px 15px;
+
+            background-color: #F7F9FC;
+
+            border: 1px solid #E3E9F0;
+
+            border-radius: 15px;
+
+            text-align: center;
+        }
+
+        .qr-section h2 {
+            margin: 0 0 10px;
+
+            font-size: 18px;
+        }
+
+        .qr-section p {
+            margin: 0 0 15px;
+
+            color: #64748B;
+
+            font-size: 13px;
+        }
+
+        #qrCode {
+            display: block;
+
+            width: 180px;
+            height: 180px;
+
+            max-width: 100%;
+
+            margin: 0 auto;
+
+            background-color: #FFFFFF;
+        }
+
+        .qr-notice {
+            margin-top: 12px !important;
+
+            font-size: 11px !important;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           10. 이메일 복사 안내
+        ========================= */
+
+        #copyMessage {
+            min-height: 20px;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           11. 하단 영역
+        ========================= */
+
+        .footer {
+            margin-top: 25px;
+
+            text-align: center;
+
+            color: #8994A3;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           12. 스마트폰 반응형
+        ========================= */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .profile h1 {
+                font-size: 25px;
+            }
+
+            .introduction p {
+                font-size: 14px;
+            }
+
+            .contact-text {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         디지털 명함 전체
+    ========================= -->
+
+    <main class="card">
+
+
+        <!-- 상단 -->
+
+        <header class="card-header">
+
+            <div class="logo">
+                DIGITAL BUSINESS CARD
+            </div>
+
+            <div class="header-icon" aria-hidden="true">
+                💼
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             프로필 사진 및 이름
+        ========================= -->
+
+        <section class="profile">
+
+            <div class="profile-photo">
+
+                <img
+                    src="경주송쌤.png"
+                    alt="경주길동 프로필 사진"
+                >
+
+            </div>
+
+
+            <h1 id="userName">
+                경주길동
+            </h1>
+
+
+            <p class="job">
+                웹 개발자 · Web Developer
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             자기소개
+        ========================= -->
+
+        <section class="introduction">
+
+            <h2>
+                안녕하세요!
+            </h2>
+
+            <p>
+                창의적인 아이디어를 웹으로 구현하는 것을 좋아합니다.
+                새로운 기술을 배우고 사람들에게 도움이 되는
+                서비스를 만드는 개발자입니다.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             연락처
+        ========================= -->
+
+        <section class="contact-area">
+
+
+            <!-- 이메일 -->
+
+            <div class="contact-item">
+
+                <span class="contact-icon" aria-hidden="true">
+                    ✉️
+                </span>
+
+                <span
+                    class="contact-text"
+                    id="email"
+                >
+                    muyousim@gmail.com
+                </span>
+
+            </div>
+
+
+
+            <!-- 전화번호 -->
+
+            <div class="contact-item">
+
+                <span class="contact-icon" aria-hidden="true">
+                    📞
+                </span>
+
+                <span class="contact-text">
+
+                    <a
+                        href="tel:01068668311"
+                        id="phoneLink"
+                    >
+                        010-6866-8311
+                    </a>
+
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             이메일 복사 버튼
+        ========================= -->
+
+        <button
+            class="button"
+            id="copyButton"
+            type="button"
+        >
+
+            📋 이메일 주소 복사
+
+        </button>
+
+
+        <p
+            id="copyMessage"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+
+
+        <!-- =========================
+             카카오톡 연결 버튼
+        ========================= -->
+
+        <a
+            class="button kakao-button"
+            href="https://open.kakao.com/o/gf2Clt1i"
+            id="kakaoLink"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+
+            💬 카카오톡으로 연락하기
+
+        </a>
+
+
+
+        <!-- =========================
+             QR코드
+        ========================= -->
+
+        <section class="qr-section">
+
+            <h2>
+                내 연락처 QR코드
+            </h2>
+
+
+            <p>
+                스마트폰 카메라로 QR코드를 스캔해 보세요.
+            </p>
+
+
+            <img
+                id="qrCode"
+                alt="경주길동 연락처 QR코드"
+                width="180"
+                height="180"
+            >
+
+
+            <p class="qr-notice">
+                QR코드에는 이름, 전화번호, 이메일 및
+                카카오톡 링크가 포함됩니다.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             하단
+        ========================= -->
+
+        <footer class="footer">
+
+            © 2026 MY DIGITAL BUSINESS CARD
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         JavaScript 기능
+    ========================= -->
+
+    <script>
+
+
+        // =================================
+        // 1. HTML 요소 가져오기
+        // =================================
+
+        const email =
+            document.getElementById("email");
+
+        const copyButton =
+            document.getElementById("copyButton");
+
+        const copyMessage =
+            document.getElementById("copyMessage");
+
+
+
+        // =================================
+        // 2. 이메일 복사 기능
+        // =================================
+
+        copyButton.addEventListener("click", async function () {
+
+            const emailText =
+                email.textContent.trim();
+
+
+            try {
+
+                // 이메일 주소 복사
+
+                await navigator.clipboard.writeText(emailText);
+
+
+                // 성공 메시지
+
+                copyMessage.textContent =
+                    "✅ 이메일 주소가 복사되었습니다!";
+
+                copyMessage.style.color = "#176B45";
+
+
+            } catch (error) {
+
+                // 실패 메시지
+
+                copyMessage.textContent =
+                    "복사에 실패했습니다. 이메일을 직접 복사해 주세요.";
+
+                copyMessage.style.color = "#C0392B";
+
+                console.error("이메일 복사 오류:", error);
+
+            }
+
+        });
+
+
+
+        // =================================
+        // 3. 연락처 QR코드 생성
+        // =================================
+
+        function createQRCode() {
+
+
+            // 이름 가져오기
+
+            const name =
+                document.getElementById("userName")
+                .textContent.trim();
+
+
+            // 전화번호 가져오기
+
+            const phone =
+                document.getElementById("phoneLink")
+                .textContent.trim();
+
+
+            // 이메일 가져오기
+
+            const emailAddress =
+                email.textContent.trim();
+
+
+            // 카카오톡 링크 가져오기
+
+            const kakaoUrl =
+                document.getElementById("kakaoLink").href;
+
+
+
+            // 스마트폰 연락처 저장 형식 vCard
+
+            const vCard = [
+
+                "BEGIN:VCARD",
+
+                "VERSION:3.0",
+
+                "FN:" + name,
+
+                "TEL;TYPE=CELL:" + phone,
+
+                "EMAIL:" + emailAddress,
+
+                "URL:" + kakaoUrl,
+
+                "END:VCARD"
+
+            ].join("\r\n");
+
+
+
+            // QR코드 생성 서비스 주소
+
+            const qrUrl =
+                "https://api.qrserver.com/v1/create-qr-code/" +
+                "?size=180x180&data=" +
+                encodeURIComponent(vCard);
+
+
+
+            // QR코드 표시
+
+            document.getElementById("qrCode").src = qrUrl;
+
+
+        }
+
+
+
+        // =================================
+        // 4. 페이지가 열리면 QR코드 생성
+        // =================================
+
+        createQRCode();
+
+
+    </script>
+
+</body>
+
+</html>
